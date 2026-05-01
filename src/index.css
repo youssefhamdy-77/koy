@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-espresso: #3A2417;
+  --color-brand-cream: #F7EBDD;
+  --color-brand-caramel: #C88A4A;
+  --color-brand-gold: #D8B26E;
+  --color-brand-dark: #1E130C;
+  --color-brand-white: #FFF9F2;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fadeIn 1s ease-out forwards;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ---- Base ---- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--color-brand-white);
+  color: var(--color-brand-dark);
+  font-family: var(--font-sans);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* ---- Utilities ---- */
+@utility glass-card {
+  background-color: oklch(1 0 0 / 0.10);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(1 0 0 / 0.20);
+  box-shadow: 0 10px 15px -3px oklch(0 0 0 / 0.10);
+}
+
+@utility btn-primary {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-brand-espresso);
+  color: var(--color-brand-cream);
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  cursor: pointer;
+  &:hover {
+    background-color: var(--color-brand-dark);
+  }
+}
+
+@utility btn-outline {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--color-brand-espresso);
+  color: var(--color-brand-espresso);
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.3s;
+  cursor: pointer;
+  &:hover {
+    background-color: var(--color-brand-espresso);
+    color: var(--color-brand-cream);
+  }
+}
